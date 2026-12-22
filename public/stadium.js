@@ -503,7 +503,7 @@
       else if (a.skipped) shareText += "⬛ ";
       else shareText += "🟥 ";
     });
-    shareText += `\nPlay: https://playcricketle.onrender.com/stadium.html`;
+    shareText += `\nPlay: https://playcricketle.vercel.app/stadium.html`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareText.trim()).then(() => {

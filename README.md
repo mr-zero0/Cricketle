@@ -3,7 +3,7 @@
 Guess the secret cricketer. Every guess returns a **rank**: 1 is the answer, and the lower the number, the closer you are. Three puzzles a day in **Easy** (171 well-known players, with clue tags) and **Hard** (all 425 players, rank only), three hints per puzzle, a live timer, points, accounts, today's and all-time leaderboards, and a rank ladder from Net Bowler to Legend.
 
 ![Cricketle](https://img.shields.io/badge/Cricketle-v3.0-blue?style=for-the-badge)
-[![Play Live](https://img.shields.io/badge/▶_Play_Live-playcricketle.onrender.com-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://playcricketle.onrender.com/)
+[![Play Live](https://img.shields.io/badge/▶_Play_Live-playcricketle.vercel.app-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://playcricketle.vercel.app/)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.5-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
@@ -13,7 +13,7 @@ Guess the secret cricketer. Every guess returns a **rank**: 1 is the answer, and
 
 Jump straight into today's puzzles (no download needed, sign in for the leaderboard):
 
-👉 **[https://playcricketle.onrender.com/](https://playcricketle.onrender.com/)**
+👉 **[https://playcricketle.vercel.app/](https://playcricketle.vercel.app/)**
 
 The GitHub Pages address redirects there. Any static copy of `public/` still works as a **guest-only** game (progress in your browser, no accounts, no leaderboard): accounts and scores exist only where the server can verify them.
 
@@ -56,11 +56,11 @@ Opening `public/index.html` directly, or hosting `public/` on any static host, a
 
 ---
 
-## ☁️ Deploy (Render, free tier)
+## ☁️ Deploy (Vercel)
 
 1. Supabase → SQL Editor → run `supabase_schema.sql` (it enables RLS and removes the old permissive policies).
-2. Render → **New → Blueprint** → this repository. `render.yaml` defines the service; paste `SUPABASE_URL` and the **service_role** `SUPABASE_KEY` when asked. `ADMIN_KEY` is generated for you (read it from the service's Environment tab).
-3. If Render gives you a name other than `cricketle`, change the URL in the root `index.html`, `admin.html` and this README.
+2. Link and deploy with the Vercel CLI (`vercel link --project playcricketle`, set `SUPABASE_URL`, `SUPABASE_KEY` (**service_role** / secret key ONLY), `ADMIN_KEY`, `ADMIN_PHONE`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `TRUST_PROXY=1`, then `vercel deploy --prod`).
+3. `vercel.json` serves `public/` from the Edge CDN and routes `/api/*`, `/health`, and `/healthz` to `api/index.js`.
 4. Browsers never hold a database key. There is no self-service PIN reset: an admin resets PINs from `/admin`.
 
 ---
@@ -94,7 +94,7 @@ All responses are JSON. POST bodies must be `application/json` from the same ori
 - **Sessions:** random 256-bit tokens stored hashed, HttpOnly + SameSite=Lax cookies, `Secure` on HTTPS.
 - **Headers:** `Content-Security-Policy` with `script-src 'self'` (no inline scripts anywhere, enforced by `test/csp.test.js`), `frame-ancestors 'none'`, `X-Content-Type-Options`, `Referrer-Policy`, HSTS on HTTPS, a per-request `x-request-id`.
 - **Admin:** enabled only when `ADMIN_KEY` is set; the admin console (`/admin`) signs in to a random, revocable 7-day session cookie (never the key itself). A PIN reset also signs the player out of every device.
-- **Proxy headers:** client IP (for rate limits) and HTTPS detection come from `x-forwarded-*` only when `TRUST_PROXY=1` (set on Render); otherwise the socket is the truth, so the headers cannot be spoofed to dodge limits.
+- **Proxy headers:** client IP (for rate limits) and HTTPS detection come from `x-forwarded-*` only when `TRUST_PROXY=1` (set on Vercel); otherwise the socket is the truth, so the headers cannot be spoofed to dodge limits.
 - **Known trade-off:** every account gets the same daily answers and "give up" reveals them, so a second account could harvest answers for the first. The sign-up throttle (5 per hour per IP) is the brake; per-account answers would break the shared puzzle.
 - **Logging:** structured JSON; guess text only at `debug`; PINs and tokens are never logged.
 - **Dependencies:** zero runtime dependencies (`npm audit --omit=dev` reports none). `@playwright/test` is the only dev dependency.
@@ -132,7 +132,8 @@ lib/phone.js         E.164 normalisation (strict) and the legacy-number heuristi
 public/              the client: index.html, styles.css, app.js, theme.js (day/night), bg.js (stadium canvas),
                      players.js, game-core.js, admin.html + admin.js, favicon.svg / favicon-32.png
 index.html           GitHub Pages entry: redirects to the hosted server
-render.yaml          Render Blueprint (free Node web service)
+api/index.js        Vercel serverless entrypoint wrapping server.js
+vercel.json          Vercel static output, rewrites, and security headers
 test/core.test.js    engine unit tests (incl. guest gate, scene by IST hour, avatars)
 test/phone.test.js   phone normalisation
 test/csp.test.js     no inline scripts or handlers in any page

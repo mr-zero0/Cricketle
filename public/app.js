@@ -121,15 +121,15 @@
   const PROFILE_KEY = "cricketle:v2:profile";
   const HISTORY_KEY = "cricketle:v2:history";
 
-  
+
   function logActivity(variant, action, details = {}, durationMs = 0, score = 0) {
     try {
       fetch("/api/activity", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ variant, action, details, durationMs, score }),
-      }).catch(() => {});
-    } catch (_) {}
+      }).catch(() => { });
+    } catch (_) { }
   }
 
   class LocalStore {
@@ -339,7 +339,7 @@
     const hash = (location.hash || "").replace("#", "").toLowerCase();
     if (core.MODES.includes(hash)) return hash;
     let sessionChoice = null;
-    try { sessionChoice = sessionStorage.getItem(MODE_KEY); } catch (_) {}
+    try { sessionChoice = sessionStorage.getItem(MODE_KEY); } catch (_) { }
     if (core.MODES.includes(sessionChoice)) return sessionChoice;
     return "easy";
   }
@@ -475,7 +475,7 @@
     if (!(err instanceof ApiError)) console.error(err);
     // Another device may have moved this account's puzzle on: pull the server's view.
     if (err instanceof ApiError && app.store && app.store.kind === "remote" && ["not_active", "not_ready", "locked"].includes(err.code)) {
-      reload().catch(() => {});
+      reload().catch(() => { });
     }
   }
 
@@ -757,8 +757,8 @@
     renderGate();
   }
 
-  
-    let gisInitialized = false;
+
+  let gisInitialized = false;
   function renderGoogleButton() {
     const btn = $("google-signin-btn");
     if (!btn) return;
@@ -820,8 +820,8 @@
 
       if (!app.user && (location.hash === "#profile" || location.hash.startsWith("#profile"))) {
         try {
-          window.google.accounts.id.prompt((notification) => {});
-        } catch (_) {}
+          window.google.accounts.id.prompt((notification) => { });
+        } catch (_) { }
       }
 
       renderGoogleButton();
@@ -832,11 +832,11 @@
 
   function promptGoogleOneTap() {
     if (!app.user && window.google && window.google.accounts && window.google.accounts.id) {
-      try { window.google.accounts.id.prompt((notification) => {}); } catch (_) {}
+      try { window.google.accounts.id.prompt((notification) => { }); } catch (_) { }
     }
   }
 
-  
+
   const ABUSIVE_USERNAME_MESSAGE = "This username can't be chosen to avoid misuse and abuse.";
 
   function openChooseUsernameDialog(user) {
@@ -858,7 +858,7 @@
         input.focus();
         input.select();
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   function initChooseUsernameDialog() {
@@ -910,7 +910,7 @@
     if (customGoogleBtn) {
       customGoogleBtn.addEventListener("click", () => {
         if (window.google && window.google.accounts && window.google.accounts.id) {
-          try { window.google.accounts.id.prompt((notification) => {}); } catch (_) {}
+          try { window.google.accounts.id.prompt((notification) => { }); } catch (_) { }
         }
       });
     }
@@ -1300,7 +1300,7 @@
     });
 
     const streak = (app.stats && app.stats.currentStreak) ? ` · 🔥 ${app.stats.currentStreak}-day streak` : "";
-    const siteUrl = "https://playcricketle.onrender.com";
+    const siteUrl = "https://playcricketle.vercel.app";
     const dateFormatted = formatDayDDMMMYY(app.day);
 
     const modeHeadline = allDone
@@ -1742,11 +1742,11 @@
     if (!Array.isArray(achievements)) return;
     const seenKey = "cricketle:seen_badges";
     let seenStr = null;
-    try { seenStr = localStorage.getItem(seenKey); } catch (_) {}
+    try { seenStr = localStorage.getItem(seenKey); } catch (_) { }
     let seenSet;
     if (seenStr === null) {
       seenSet = new Set(achievements.filter((a) => a.unlocked).map((a) => a.id));
-      try { localStorage.setItem(seenKey, JSON.stringify([...seenSet])); } catch (_) {}
+      try { localStorage.setItem(seenKey, JSON.stringify([...seenSet])); } catch (_) { }
       return;
     }
     try { seenSet = new Set(JSON.parse(seenStr)); } catch (_) { seenSet = new Set(); }
@@ -1754,7 +1754,7 @@
     if (newUnlocks.length === 0) return;
 
     newUnlocks.forEach((a) => seenSet.add(a.id));
-    try { localStorage.setItem(seenKey, JSON.stringify([...seenSet])); } catch (_) {}
+    try { localStorage.setItem(seenKey, JSON.stringify([...seenSet])); } catch (_) { }
     newUnlocks.forEach((b) => badgePopupQueue.push(b));
     showNextBadgePopup();
   }
@@ -2658,7 +2658,7 @@
         delete p.loginTime;
         app.store.saveProfile(p);
       }
-    } catch (_) {}
+    } catch (_) { }
 
     try {
       await reload(preloadedState);
@@ -2677,7 +2677,7 @@
           }
         }
       }
-    } catch (_) {}
+    } catch (_) { }
     safeRemove("cricketle:away_at");
     safeRemove("cricketle:away_mode");
     safeRemove("cricketle:away_idx");
@@ -2696,7 +2696,7 @@
         const today = app.day || core.todayKey();
         core.ranksFor(today, "easy", 0);
         core.ranksFor(today, "hard", 0);
-      } catch (_) {}
+      } catch (_) { }
     }, 100);
   }
 

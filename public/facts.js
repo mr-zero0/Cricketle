@@ -509,7 +509,7 @@
       summaryGridPreview.textContent = gridText || `${totalScore}/6`;
     }
 
-    const shareText = `Cricketle · Fact or Fiction ⚖️\nDaily Challenge · ${getTodayKey()}\nScore: ${totalScore}/${maxScore}\n\n${gridText}\n\nCan you separate cricket truth from clever fiction?\nhttps://cricketle.onrender.com/facts.html`;
+    const shareText = `Cricketle · Fact or Fiction ⚖️\nDaily Challenge · ${getTodayKey()}\nScore: ${totalScore}/${maxScore}\n\n${gridText}\n\nCan you separate cricket truth from clever fiction?\nhttps://playcricketle.vercel.app/facts.html`;
 
     if (btnShareWhatsapp) {
       btnShareWhatsapp.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;

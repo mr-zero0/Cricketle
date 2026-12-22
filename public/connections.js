@@ -483,7 +483,7 @@
     guessHistory.forEach((row) => {
       shareText += row.map(getLevelEmoji).join("") + "\n";
     });
-    shareText += `Play: https://playcricketle.onrender.com/connections.html`;
+    shareText += `Play: https://playcricketle.vercel.app/connections.html`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareText.trim()).then(() => {

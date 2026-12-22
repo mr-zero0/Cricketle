@@ -159,7 +159,7 @@ function createApp(opts = {}) {
   const MAX_TRACKED = opts.maxTrackedKeys || 5000;
 
   // Proxy headers (x-forwarded-for / -proto) are attacker-controlled unless a
-  // trusted proxy in front of us sets them. Render does: TRUST_PROXY=1 there.
+  // trusted proxy in front of us sets them. Vercel does: TRUST_PROXY=1 there.
   const trustProxy = opts.trustProxy !== undefined
     ? Boolean(opts.trustProxy)
     : /^(1|true|yes)$/i.test(String(process.env.TRUST_PROXY || ""));

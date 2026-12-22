@@ -854,7 +854,7 @@
     }
 
     const outcomeText = isWon ? `Solved in ${attemptsCount}/${MAX_GUESSES}!` : `X/${MAX_GUESSES}`;
-    const shareText = `Cricketle · Scramble 🔀\nDaily Challenge · ${getTodayKey()}\n${outcomeText}\n\n${emojiGrid}\n\nCan you unscramble the cricket legend?\nhttps://playcricketle.onrender.com/scramble.html`;
+    const shareText = `Cricketle · Scramble 🔀\nDaily Challenge · ${getTodayKey()}\n${outcomeText}\n\n${emojiGrid}\n\nCan you unscramble the cricket legend?\nhttps://playcricketle.vercel.app/scramble.html`;
 
     if (btnShareWhatsapp) {
       btnShareWhatsapp.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
